@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPSAT | Online Enrollment</title>
+    
+    <meta name="description" content="Official Online Enrollment portal for Puerto Princesa School of Arts and Trades.">
+    <link rel="icon" href="tesda-logo.webp" type="image/webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Admin Button Styling */
+        .admin-switch-btn {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background-color: rgba(0, 51, 102, 0.9); /* Primary Blue */
+            color: white;
+            padding: 10px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 2px solid #ffcc00; /* Accent Gold */
+            transition: all 0.3s ease;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .admin-switch-btn:hover {
+            background-color: #ffcc00;
+            color: #003366;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 204, 0, 0.3);
+        }
+
+        /* Responsive adjustment */
+        @media (max-width: 600px) {
+            .admin-switch-btn {
+                top: 15px;
+                right: 15px;
+                padding: 8px 12px;
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="admin.html" class="admin-switch-btn">
+        <span>⚙️</span> Admin Panel
+    </a>
+
+    <main class="hero-section">
+        <div class="overlay"></div>
+        
+        <div class="content glass-card">
+            <header>
+                <img src="tesda-logo.webp" alt="PPSAT Logo" class="hero-logo">
+                <h1>PUERTO PRINCESA SCHOOL OF ARTS AND TRADES</h1>
+                <h2 class="subtitle">ONLINE ENROLLMENT</h2>
+            </header>
+            
+            <nav class="action-area" aria-label="Main Navigation">
+                <a href="enrollment.html" class="btn enroll-btn">ENROLL NOW!</a>
+                <div class="secondary-links">
+                    <a href="about.html" class="btn btn-outline">ABOUT US</a>
+                    <a href="courses.html" class="btn btn-outline">COURSES</a>
+                    <a href="contact.html" class="btn btn-outline">CONTACT US</a>
+                </div>
+            </nav>
+        </div>
+    </main>
+
+    <script>
+        // Handle Preloader logic remains the same...
+        window.addEventListener("load", () => {
+            const loader = document.getElementById("preloader");
+            if(loader) {
+                setTimeout(() => { 
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.style.display = 'none', 500);
+                }, 800);
+            }
+        });
+
+        // Smooth Page Transitions
+        document.addEventListener("DOMContentLoaded", () => {
+            const buttons = document.querySelectorAll('.btn, .admin-switch-btn');
+            const glassCard = document.querySelector('.content');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const target = this.getAttribute('href');
+                    if (target && target.endsWith('.html')) {
+                        e.preventDefault();
+                        if(glassCard) glassCard.classList.add('exit-animation');
+                        setTimeout(() => { window.location.href = target; }, 400);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

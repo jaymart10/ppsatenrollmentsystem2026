@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offered Courses - PPSAT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Root Variables --- */
+        :root {
+            --primary-blue: #003366;
+            --accent-gold: #ffcc00;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #1a1a1a;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: url('PPSAT.png') no-repeat center center/cover fixed;
+            min-height: 100vh;
+            display: flex; justify-content: center; align-items: flex-start;
+            padding: 40px 0;
+        }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.7), rgba(0, 0, 0, 0.5));
+            z-index: 1;
+        }
+
+        .content {
+            position: relative; z-index: 2;
+            width: 95%; max-width: 1100px;
+            padding: 3.5rem 2.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        h1 { 
+            font-family: 'Montserrat', sans-serif; 
+            font-size: 2.5rem; 
+            margin-bottom: 5px; 
+            color: var(--primary-blue); 
+            letter-spacing: -1px;
+        }
+        
+        .subtitle { 
+            font-weight: 600; 
+            margin-bottom: 40px; 
+            color: #555; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Table Styling --- */
+        .table-wrapper { 
+            overflow-x: auto; 
+            margin-bottom: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            background: #fff;
+            border: 1px solid #eee;
+        }
+        
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        
+        th { 
+            background: var(--primary-blue); 
+            color: #fff; 
+            padding: 20px; 
+            text-transform: uppercase; 
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            position: sticky;
+            top: 0;
+        }
+
+        td { 
+            padding: 15px; 
+            border-bottom: 1px solid #f0f0f0; 
+            color: #444; 
+            text-align: center; 
+            font-size: 0.9rem;
+        }
+
+        td:first-child { text-align: left; font-weight: 600; color: var(--primary-blue); width: 45%; }
+
+        .sector-header { 
+            background: #f8f9fa; 
+            font-weight: 800; 
+            color: var(--primary-blue); 
+            text-transform: uppercase; 
+            font-size: 0.85rem;
+            text-align: left !important;
+            padding-left: 20px;
+            border-left: 5px solid var(--accent-gold);
+        }
+        
+        tr:hover { background-color: #fdfdfd; }
+
+        /* --- Info Cards Grid --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: var(--primary-blue); 
+            color: white; 
+            padding: 30px;
+            border-radius: 20px; 
+            text-align: left;
+            box-shadow: 0 10px 20px rgba(0, 51, 102, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card h2 { 
+            font-family: 'Montserrat', sans-serif; 
+            font-size: 1.3rem; 
+            margin: 0 0 20px 0; 
+            color: var(--accent-gold);
+            text-transform: uppercase;
+        }
+
+        .info-item { 
+            margin: 12px 0; 
+            font-weight: 400; 
+            display: flex; 
+            align-items: center; 
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 8px;
+        }
+
+        .info-item::before { 
+            content: "✓"; 
+            margin-right: 12px; 
+            font-weight: 800;
+            color: var(--accent-gold); 
+        }
+
+        /* --- Buttons --- */
+        .action-area { margin-top: 20px; display: flex; justify-content: center; gap: 15px; }
+
+        .btn {
+            padding: 15px 45px;
+            text-decoration: none; border-radius: 50px; font-weight: 700;
+            text-transform: uppercase; transition: 0.3s; font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        
+        .enroll-btn { background: var(--primary-blue); color: #fff; box-shadow: 0 8px 20px rgba(0, 51, 102, 0.3); }
+        .back-btn { border: 2px solid var(--primary-blue); color: var(--primary-blue); }
+        
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+        .enroll-btn:hover { background: #004a94; color: var(--accent-gold); }
+
+        @media (max-width: 850px) {
+            .content { padding: 2rem 1.2rem; }
+            .grid-container { grid-template-columns: 1fr; }
+            h1 { font-size: 1.8rem; }
+            .action-area { flex-direction: column; }
+            .btn { width: 100%; box-sizing: border-box; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="content">
+        <header>
+            <h1>OFFERED COURSES</h1>
+            <p class="subtitle">Official PPSAT Short-Term & Diploma Programs</p>
+        </header>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="text-align: left;">Program Specialization</th>
+                        <th>Hours</th>
+                        <th>Days</th>
+                        <th>Tuition Fee</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="sector-header"><td colspan="4">Agriculture</td></tr>
+                    <tr><td>Agricultural Crops Production NC II</td><td>336</td><td>42</td><td>₱ 5,787.00</td></tr>
+                    <tr><td>Organic Agriculture Production NC II</td><td>232</td><td>29</td><td>₱ 8,171.30</td></tr>
+
+                    <tr class="sector-header"><td colspan="4">Automotive and Land Transportation</td></tr>
+                    <tr><td>Driving NC II</td><td>118</td><td>15</td><td>₱ 2,844.00</td></tr>
+
+                    <tr class="sector-header"><td colspan="4">Construction</td></tr>
+                    <tr><td>Carpentry NC II</td><td>162</td><td>38</td><td>₱ 7,907.20</td></tr>
+                    <tr><td>Masonry NC I</td><td>128</td><td>16</td><td>₱ 3,780.20</td></tr>
+                    <tr><td>Masonry NC II</td><td>258</td><td>23</td><td>₱ 7,457.70</td></tr>
+                    <tr><td>Plumbing NC I</td><td>168</td><td>21</td><td>₱ 7,672.70</td></tr>
+                    <tr><td>Plumbing NC II</td><td>202</td><td>26</td><td>₱ 6,135.80</td></tr>
+                    <tr><td>PV System Installation NC II</td><td>288</td><td>36</td><td>₱ 5,373.40</td></tr>
+                    <tr><td>PV System Servicing NC III</td><td>160</td><td>20</td><td>₱ 3,802.00</td></tr>
+
+                    <tr class="sector-header"><td colspan="4">Electrical and Electronics</td></tr>
+                    <tr><td>Computer Systems Servicing NC II</td><td>280</td><td>35</td><td>₱ 13,705.50</td></tr>
+                    <tr><td>Electrical Installation & Maintenance NC II</td><td>196</td><td>25</td><td>₱ 3,990.50</td></tr>
+                    <tr><td>Electrical Installation & Maintenance NC III</td><td>160</td><td>20</td><td>₱ 3,871.00</td></tr>
+                    <tr><td>Electronic Production & Assembly Services NC II</td><td>260</td><td>33</td><td>₱ 9,092.20</td></tr>
+
+                    <tr class="sector-header"><td colspan="4">Garments</td></tr>
+                    <tr><td>Dressmaking NC II</td><td>275</td><td>35</td><td>₱ 7,843.40</td></tr>
+
+                    <tr class="sector-header"><td colspan="4">Metals and Engineering</td></tr>
+                    <tr><td>Shielded Metal Arc Welding NC I</td><td>268</td><td>34</td><td>₱ 8,433.90</td></tr>
+                    <tr><td>Shielded Metal Arc Welding NC II</td><td>268</td><td>34</td><td>₱ 8,264.20</td></tr>
+
+                    <tr class="sector-header"><td colspan="4">Processed Food and Beverage</td></tr>
+                    <tr><td>Food Processing NC I</td><td>200</td><td>25</td><td>₱ 3,396.70</td></tr>
+                    <tr><td>Food Processing NC II</td><td>552</td><td>69</td><td>₱ 8,700.60</td></tr>
+
+                    <tr class="sector-header"><td colspan="4">Social and Community Services</td></tr>
+                    <tr><td>Bookkeeping NC III</td><td>292</td><td>37</td><td>₱ 3,774.50</td></tr>
+
+                    <tr class="sector-header"><td colspan="4">Tourism (Hotel and Restaurant)</td></tr>
+                    <tr><td>Bread & Pastry Production NC II</td><td>141</td><td>18</td><td>₱ 6,985.40</td></tr>
+                    <tr><td>Food & Beverage Services NC II</td><td>356</td><td>45</td><td>₱ 5,770.00</td></tr>
+                    <tr><td>Food & Beverage Services NC III</td><td>230</td><td>29</td><td>₱ 4,033.40</td></tr>
+                    <tr><td>Front Office Services NC II</td><td>442</td><td>56</td><td>₱ 6,902.00</td></tr>
+                    <tr><td>Housekeeping NC II</td><td>436</td><td>55</td><td>₱ 6,021.80</td></tr>
+
+                    <tr class="sector-header"><td colspan="4">TVET Methodology</td></tr>
+                    <tr><td>Community-Based Trainers Methodology</td><td>104</td><td>13</td><td>₱ 2,000.00</td></tr>
+                    <tr><td>Trainers Methodology Level I</td><td>288</td><td>33</td><td>₱ 15,540.00</td></tr>
+                    <tr><td>Trainers Methodology Level II</td><td>592</td><td>71</td><td>₱ 27,891.00</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grid-container">
+            <div class="info-card">
+                <h2>Diploma Programs (3 Year)</h2>
+                <div class="info-item">Diploma in Hotel & Restaurant Technology</div>
+                <div class="info-item">Diploma in Electrical Technology</div>
+                <div class="info-item">Diploma in Civil Technology</div>
+            </div>
+
+            <div class="info-card" style="background: #a18a00;">
+                <h2 style="color: #fff;">Coming Soon: Language</h2>
+                <div class="info-item">English Proficiency A1 and A2 Level</div>
+                <div class="info-item">Chinese Language and Culture A1 Level</div>
+                <div class="info-item">Japanese Language and Culture A1 Level</div>
+            </div>
+        </div>
+
+        <nav class="action-area">
+            <a href="registration.html" class="btn enroll-btn">REGISTER NOW</a>
+            <a href="index.html" class="btn back-btn">BACK TO HOME</a>
+        </nav>
+    </div>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrollment Guide - PPSAT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Root Variables --- */
+        :root {
+            --primary-blue: #003366;
+            --accent-gold: #ffcc00;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #1a1a1a;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: url('PPSAT.png') no-repeat center center/cover fixed;
+            min-height: 100vh;
+            display: flex; justify-content: center; align-items: flex-start;
+            padding: 40px 0;
+        }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.7), rgba(0, 0, 0, 0.5));
+            z-index: 1;
+        }
+
+        .content {
+            position: relative; z-index: 2;
+            width: 95%; max-width: 1050px;
+            padding: 3.5rem 2.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .content.exit { opacity: 0; transform: translateY(-20px); }
+
+        h1 { 
+            font-family: 'Montserrat', sans-serif; 
+            font-size: 2.5rem; 
+            margin-bottom: 5px; 
+            color: var(--primary-blue); 
+        }
+        
+        .subtitle { 
+            font-weight: 600; 
+            margin-bottom: 40px; 
+            color: #555; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Requirements Section --- */
+        .req-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .about-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-bottom: 5px solid var(--accent-gold);
+        }
+
+        .about-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .req-list { list-style: none; padding: 0; margin: 0; }
+        .req-list li {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #444;
+            padding-left: 20px;
+            position: relative;
+        }
+        .req-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        /* --- Routing Procedure (Steps) --- */
+        .step-list {
+            background: #f8f9fa;
+            padding: 35px;
+            border-radius: 24px;
+            margin: 40px 0;
+            text-align: left;
+        }
+
+        .step-item {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .step-number {
+            background: var(--primary-blue);
+            color: white;
+            min-width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .step-item p { margin: 0; font-size: 0.95rem; color: #333; line-height: 1.5; }
+
+        /* --- Info Cards (Office Hours) --- */
+        .info-bar {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: var(--primary-blue);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .info-card h4 { color: var(--accent-gold); margin: 0 0 10px 0; font-size: 1rem; }
+        .info-card p { margin: 3px 0; font-size: 0.85rem; opacity: 0.9; }
+
+        /* --- Buttons --- */
+        .action-area { margin-top: 40px; display: flex; justify-content: center; gap: 15px; }
+
+        .btn {
+            padding: 15px 40px;
+            text-decoration: none; border-radius: 50px; font-weight: 700;
+            text-transform: uppercase; transition: 0.3s; font-size: 0.9rem;
+            letter-spacing: 1px;
+            border: 2px solid var(--primary-blue);
+            cursor: pointer;
+        }
+        
+        .enroll-btn { background: var(--primary-blue); color: #fff; }
+        .back-btn { color: var(--primary-blue); background: transparent; }
+        
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .enroll-btn:hover { background: #004a94; border-color: #004a94; }
+
+        @media (max-width: 850px) {
+            .req-grid, .info-bar { grid-template-columns: 1fr; }
+            .action-area { flex-direction: column; }
+            .btn { width: 100%; text-align: center; box-sizing: border-box; }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    
+    <div class="content">
+        <header>
+            <h1>ENROLLMENT GUIDE</h1>
+            <p class="subtitle">Official Admission Process & Requirements</p>
+        </header>
+
+        <div class="req-grid">
+            <div class="about-card">
+                <h3>FOR NEW STUDENTS</h3>
+                <ul class="req-list">
+                    <li>Form 138 / High School Card or Diploma</li>
+                    <li>ALS Certificate (for ALS graduates)</li>
+                    <li>Latest Training Certificate / NC II</li>
+                    <li>Certification / TOR (for college undergrads)</li>
+                    <li>PSA Copy of Birth Certificate</li>
+                    <li>Marriage Certificate (for married women)</li>
+                    <li>NCAE Result (if applicable)</li>
+                    <li>1pc 1x1 & 1pc 2x2 Photo (White background)</li>
+                    <li>Admission Slip from Guidance Unit</li>
+                </ul>
+            </div>
+
+            <div class="about-card">
+                <h3>FOR OLD STUDENTS</h3>
+                <ul class="req-list">
+                    <li>Latest Certificate of Training or NC II</li>
+                    <li>1pc 1x1 Picture (with collar)</li>
+                    <li>1pc 2x2 Picture (with collar)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-bar">
+            <div class="info-card">
+                <h4>🕒 OFFICE HOURS</h4>
+                <p><strong>Monday - Friday:</strong> 8:00 AM - 5:00 PM</p>
+                <p style="font-size: 0.75rem;">*Closed on Weekends and Holidays</p>
+            </div>
+            <div class="info-card" style="background: #002244;">
+                <h4>📞 CONTACT ASSISTANCE</h4>
+                <p><strong>Phone:</strong> (048) 716-3032</p>
+                <p><strong>Email:</strong> ppsat@tesda.gov.ph</p>
+            </div>
+        </div>
+
+        <div class="step-list">
+            <h3 style="text-align: center; margin-bottom: 30px; color: var(--primary-blue); font-family: Montserrat;">ROUTING PROCEDURE</h3>
+            
+            <div class="step-item"><div class="step-number">1</div><p>Check applicable documentary requirements list.</p></div>
+            <div class="step-item"><div class="step-number">2</div><p>Proceed to Vocational/Career Guidance Unit for assessment.</p></div>
+            <div class="step-item"><div class="step-number">3</div><p>Proceed to Clinic for medical/health assessment.</p></div>
+            <div class="step-item"><div class="step-number">4</div><p>Submit all documents to the Office of the Registrar.</p></div>
+            <div class="step-item"><div class="step-number">5</div><p>Obtain Order of Payment slip (for non-scholarship).</p></div>
+            <div class="step-item"><div class="step-number">6</div><p>Settle fees at the Cashier's Section.</p></div>
+            <div class="step-item"><div class="step-number">7</div><p>Proceed to the TET Office for signature.</p></div>
+            <div class="step-item"><div class="step-number">8</div><p>Return to Registrar for official enrollment stamping.</p></div>
+            <div class="step-item"><div class="step-number">9</div><p>Receive your copy of the Enrollment Confirmation Slip.</p></div>
+        </div>
+
+        <nav class="action-area">
+            <a href="registration.html" class="btn enroll-btn">START REGISTRATION</a>
+            <a href="index.html" class="btn back-btn">BACK TO HOME</a>
+        </nav>
+    </div>
+
+    <script>
+        // Smooth transition script
+        const buttons = document.querySelectorAll('.btn');
+        const content = document.querySelector('.content');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const target = this.getAttribute('href');
+                if (target && target !== "#") {
+                    e.preventDefault();
+                    content.classList.add('exit');
+                    setTimeout(() => { window.location.href = target; }, 500);
+                }
+            });
+        });
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "ppsat-enrollment.firebaseapp.com",
+            projectId: "ppsat-enrollment",
+            storageBucket: "ppsat-enrollment.appspot.com",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // This listener only activates on registration.html
+        const enrollForm = document.getElementById('enrollmentForm');
+        if (enrollForm) {
+            enrollForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const studentData = {
+                    fullName: document.getElementById('studentName').value,
+                    course: document.getElementById('courseSelect').value,
+                    email: document.getElementById('studentEmail').value,
+                    submittedAt: serverTimestamp()
+                };
+                try {
+                    await addDoc(collection(db, "enrollments"), studentData);
+                    alert("Application sent successfully!");
+                    enrollForm.reset();
+                } catch (error) {
+                    alert("Submission failed: " + error.message);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+/* --- Global Glass Theme Background --- */
+body {
+    margin: 0; 
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: url('PPSAT.png') no-repeat center center/cover fixed;
+    min-height: 100vh;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* Dark overlay to make the glass card pop */
+body::before {
+    content: "";
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4); 
+    z-index: -1;
+}
+
+/* --- The Registration Card (Glass Effect) --- */
+#main-content {
+    position: relative;
+    z-index: 2;
+    width: 100%; 
+    max-width: 900px; 
+    padding: 2.5rem;
+    background: rgba(255, 255, 255, 0.92); /* Translucent white */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    text-align: center;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+/* --- Two-Column Form Layout --- */
+#regForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns */
+    column-gap: 30px;
+    row-gap: 12px;
+    text-align: left;
+    margin-top: 20px;
+}
+
+/* --- Label & Input Styling --- */
+label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #003366;
+    margin-bottom: 4px;
+    display: block;
+    padding-left: 8px;
+    border-left: 4px solid #003366; /* Matching Sector Header style */
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #003366;
+    box-shadow: 0 0 8px rgba(0, 51, 102, 0.2);
+}
+
+/* --- Specific Field Alignment --- */
+/* Address, Course Select, and Buttons span both columns */
+#homeAddress, 
+#courseSelect, 
+#form-buttons, 
+#loading-container,
+label[for="homeAddress"], 
+label[for="courseSelect"] {
+    grid-column: span 2;
+}
+
+/* --- Button Styling --- */
+#form-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn {
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* Primary Submit Button (Solid Black) */
+button[type="submit"] {
+    background: #000;
+    color: #fff;
+    border: none;
+}
+
+button[type="submit"]:hover {
+    background: #003366;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Reset Button (Outline Style) */
+button[type="reset"] {
+    background: transparent;
+    border: 2px solid #000;
+    color: #000;
+}
+
+button[type="reset"]:hover {
+    background: #f0f0f0;
+    color: #ff3b30; /* Turns red on hover to warn user */
+    border-color: #ff3b30;
+}
+
+/* --- Progress Bar & Success UI --- */
+.progress-bg {
+    background: #eee;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    background: #003366;
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.success-card {
+    grid-column: span 2;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 6px solid #28a745;
+    margin: 15px 0;
+}
+
+/* --- Responsive Fix --- */
+@media (max-width: 768px) {
+    #regForm {
+        grid-template-columns: 1fr; /* Stack on mobile */
+    }
+    #homeAddress, #courseSelect, #form-buttons, 
+    label[for="homeAddress"], label[for="courseSelect"] {
+        grid-column: span 1;
+    }
+    #main-content {
+        padding: 1.5rem;
+    }
+}

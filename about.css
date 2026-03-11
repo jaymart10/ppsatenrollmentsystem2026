@@ -1,0 +1,156 @@
+/* --- Global Fixes --- */
+:root {
+    --primary-blue: #003366;
+    --accent-gold: #ffcc00;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --text-main: #2d2d2d;
+}
+
+/* Ensure the content doesn't hit the Taskbar */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Content Centering & Padding --- */
+.content {
+    padding: 3rem 2rem;
+    margin: auto; /* Centers the card vertically in the hero section */
+    max-width: 1000px;
+    width: 90%;
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.2rem;
+}
+
+/* --- Vision & Mission Grid --- */
+.vm-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 3rem;
+}
+
+.about-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.about-card h3 {
+    color: var(--primary-blue);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.about-card h3::after {
+    content: "";
+    height: 3px;
+    background: var(--accent-gold);
+    flex-grow: 1;
+    margin-left: 15px;
+    border-radius: 10px;
+}
+
+.about-card p {
+    line-height: 1.6;
+    color: #444;
+    font-size: 1rem;
+}
+
+/* --- Core Values --- */
+.core-values-section h3 {
+    font-size: 1.2rem;
+    color: var(--primary-blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+}
+
+.values-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+
+.value-pill {
+    background: #fff;
+    padding: 12px 28px;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.value-pill:hover {
+    transform: translateY(-3px);
+    background: var(--primary-blue);
+    color: #fff;
+}
+
+/* --- Quality Statement (The Dark Banner) --- */
+.quality-banner {
+    background: linear-gradient(135deg, #002244 0%, #001122 100%);
+    padding: 3.5rem 2rem;
+    border-radius: 24px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.quality-banner h3 {
+    color: var(--accent-gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+}
+
+.quality-banner p {
+    font-size: 1.8rem; /* Made larger for impact */
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* --- Footer Buttons Fix --- */
+.action-area {
+    margin-top: 2rem;
+    padding-bottom: 2rem; /* Spacing so it's not hidden by taskbars */
+}
+
+.action-area a {
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 15px;
+    color: var(--primary-blue);
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.action-area a:hover {
+    color: var(--accent-gold);
+    border-bottom: 2px solid var(--accent-gold);
+}
+
+/* --- Responsive --- */
+@media (max-width: 850px) {
+    .vm-container { grid-template-columns: 1fr; }
+    .quality-banner p { font-size: 1.3rem; }
+}

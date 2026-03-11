@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPSAT - Student Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Root Variables & Theme --- */
+        :root {
+            --primary-blue: #003366;
+            --accent-gold: #ffcc00;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #1a1a1a;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: url('PPSAT.png') no-repeat center center/cover fixed;
+            min-height: 100vh;
+            display: flex; justify-content: center; align-items: flex-start;
+            padding: 40px 0;
+        }
+
+        /* Overlay to ensure text readability against background */
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.7), rgba(0, 0, 0, 0.5));
+            z-index: 1;
+        }
+
+        #main-content {
+            position: relative; z-index: 2;
+            width: 90%; max-width: 750px;
+            padding: 3.5rem 2.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* --- Back Button --- */
+        .top-nav {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+        }
+
+        .btn-back-link {
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-back-link:hover {
+            color: var(--accent-gold);
+            transform: translateX(-3px);
+        }
+
+        /* --- Typography --- */
+        h2 { 
+            font-family: 'Montserrat', sans-serif; 
+            color: var(--primary-blue); 
+            text-align: center; 
+            margin-top: 10px;
+            margin-bottom: 5px;
+            letter-spacing: -1px;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            text-align: center; font-size: 0.8rem; color: #666; 
+            margin-bottom: 35px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* --- Form Elements --- */
+        form { display: flex; flex-direction: column; gap: 18px; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .input-group { display: flex; flex-direction: column; gap: 5px; }
+
+        label { 
+            font-size: 0.75rem; font-weight: 700; color: var(--primary-blue); 
+            margin-left: 5px; text-transform: uppercase;
+        }
+
+        input, select, textarea {
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            background: #fff;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+        }
+
+        /* --- Buttons --- */
+        .btn-container { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+
+        .btn {
+            padding: 16px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-submit { background: var(--primary-blue); color: white; box-shadow: 0 8px 15px rgba(0, 51, 102, 0.2); }
+        .btn-clear { background: transparent; border: 2px solid #ddd; color: #666; }
+
+        .btn:hover { transform: translateY(-2px); }
+        .btn-submit:hover { background: #002244; color: var(--accent-gold); }
+
+        /* --- Progress & Success --- */
+        .progress-bg { background: #eee; height: 10px; border-radius: 10px; overflow: hidden; margin-top: 10px; }
+        #progress-bar { background: var(--accent-gold); height: 100%; width: 0%; transition: 0.4s; }
+
+        .success-card {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border-left: 6px solid #28a745;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .notice-box {
+            background: #fffbe6;
+            border: 1px solid #ffe58f;
+            color: #856404;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            #main-content { padding: 4.5rem 1.5rem 2.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+            h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <div class="top-nav">
+            <a href="index.html" class="btn-back-link">← Back to Home</a>
+        </div>
+
+        <h2>ENROLLMENT FORM</h2>
+        <p class="subtitle">Official Digital Enrollment System</p>
+
+        <form id="regForm">
+            <div class="input-group">
+                <label for="studentName">Full Name</label>
+                <input type="text" id="studentName" placeholder="Juan Dela Cruz" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="dob">Birth Date</label>
+                    <input type="date" id="dob" required>
+                </div>
+                <div class="input-group">
+                    <label for="sex">Sex</label>
+                    <select id="sex" required>
+                        <option value="" disabled selected>Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="civilStatus">Civil Status</label>
+                    <input type="text" id="civilStatus" placeholder="e.g. Single" required>
+                </div>
+                <div class="input-group">
+                    <label for="contactNo">Contact Number</label>
+                    <input type="tel" id="contactNo" placeholder="09123456789" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="lastSchool">Last School Attended</label>
+                <input type="text" id="lastSchool" placeholder="Name of School" required>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="guardianName">Guardian Name</label>
+                    <input type="text" id="guardianName" placeholder="Parent or Guardian" required>
+                </div>
+                <div class="input-group">
+                    <label for="guardianContact">Guardian Contact</label>
+                    <input type="tel" id="guardianContact" placeholder="Phone Number" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="homeAddress">Home Address</label>
+                <textarea id="homeAddress" placeholder="Barangay, City, Province" rows="2" required></textarea>
+            </div>
+            
+            <div class="input-group">
+                <label for="courseSelect">Desired Course/Program</label>
+                <select id="courseSelect" required>
+                    <option value="" disabled selected>Select a Program</option>
+                    
+                    <optgroup label="Agriculture">
+                        <option value="Agricultural Crops Production NC II">Agricultural Crops Production NC II </option>
+                        <option value="Organic Agriculture Production NC II">Organic Agriculture Production NC II </option>
+                    </optgroup>
+
+                    <optgroup label="Automotive & Land Transportation">
+                        <option value="Driving NC II">Driving NC II </option>
+                    </optgroup>
+
+                    <optgroup label="Construction">
+                        <option value="Carpentry NC II">Carpentry NC II </option>
+                        <option value="Masonry NC I">Masonry NC I </option>
+                        <option value="Masonry NC II">Masonry NC II </option>
+                        <option value="Plumbing NC I">Plumbing NC I </option>
+                        <option value="Plumbing NC II">Plumbing NC II </option>
+                        <option value="PV System Installation NC II">PV System Installation NC II </option>
+                        <option value="PV System Servicing NC III">PV System Servicing NC III </option>
+                    </optgroup>
+
+                    <optgroup label="Electrical & Electronics">
+                        <option value="Computer Systems Servicing NC II">Computer Systems Servicing NC II </option>
+                        <option value="Electrical Installation & Maintenance NC II">Electrical Installation & Maintenance NC II </option>
+                        <option value="Electrical Installation & Maintenance NC III">Electrical Installation & Maintenance NC III </option>
+                        <option value="Electronic Production & Assembly Services NC II">Electronic Production & Assembly Services NC II </option>
+                    </optgroup>
+
+                    <optgroup label="Garments">
+                        <option value="Dressmaking NC II">Dressmaking NC II </option>
+                    </optgroup>
+
+                    <optgroup label="Metals and Engineering">
+                        <option value="Shielded Metal Arc Welding NC I">Shielded Metal Arc Welding NC I </option>
+                        <option value="Shielded Metal Arc Welding NC II">Shielded Metal Arc Welding NC II </option>
+                    </optgroup>
+
+                    <optgroup label="Processed Food and Beverage">
+                        <option value="Food Processing NC I">Food Processing NC I </option>
+                        <option value="Food Processing NC II">Food Processing NC II </option>
+                    </optgroup>
+
+                    <optgroup label="Social and Community Services">
+                        <option value="Bookkeeping NC III">Bookkeeping NC III </option>
+                    </optgroup>
+
+                    <optgroup label="Tourism (Hotel and Restaurant)">
+                        <option value="Bread & Pastry Production NC II">Bread & Pastry Production NC II </option>
+                        <option value="Food & Beverage Services NC II">Food & Beverage Services NC II </option>
+                        <option value="Food & Beverage Services NC III">Food & Beverage Services NC III </option>
+                        <option value="Front Office Services NC II">Front Office Services NC II </option>
+                        <option value="Housekeeping NC II">Housekeeping NC II </option>
+                    </optgroup>
+
+                    <optgroup label="TVET / Trainer Methodology">
+                        <option value="Community-Based Trainers Methodology">Community-Based Trainers Methodology </option>
+                        <option value="Trainers Methodology Level I">Trainers Methodology Level I </option>
+                        <option value="Trainers Methodology Level II">Trainers Methodology Level II </option>
+                    </optgroup>
+
+                    <optgroup label="Diploma Programs (3 Year)">
+                        <option value="Diploma in Hotel & Restaurant Technology">Diploma in Hotel & Restaurant Technology</option>
+                        <option value="Diploma in Electrical Technology">Diploma in Electrical Technology</option>
+                        <option value="Diploma in Civil Technology">Diploma in Civil Technology</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div style="margin-top: 10px; padding: 15px; background: rgba(0, 51, 102, 0.05); border-radius: 15px; border: 1px dashed var(--primary-blue);">
+                <label style="display: block; margin-bottom: 10px; color: var(--primary-blue); text-align: center;">📅 Schedule of Appointment</label>
+                
+                <div class="notice-box">
+                    ⚠️ REMINDER: Please bring your requirements on your appointment date.
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="appointmentDate">Preferred Date</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="appointmentTime">Preferred Time</label>
+                        <select id="appointmentTime" required>
+                            <option value="" disabled selected>Select Slot</option>
+                            <option value="10:00 AM - 12:00 PM">10:00 AM - 12:00 PM</option>
+                            <option value="01:00 PM - 03:00 PM">01:00 PM - 03:00 PM</option>
+                            <option value="03:00 PM - 05:00 PM">03:00 PM - 05:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="form-buttons" class="btn-container">
+                <button type="submit" class="btn btn-submit">SUBMIT APPLICATION</button>
+                <button type="reset" class="btn btn-clear">CLEAR FORM</button>
+            </div>
+
+            <div id="loading-container" style="display: none; margin-top: 20px;">
+                <p style="text-align: center; font-size: 0.85rem; color: var(--primary-blue);">Syncing with PPSAT Registrar...</p>
+                <div class="progress-bg"><div id="progress-bar"></div></div>
+            </div>
+        </form>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCXg6bdSb2y_zn_MwQijLkq7byBb4bmuGA",
+            authDomain: "ppsat-enrollment-dc217.firebaseapp.com",
+            projectId: "ppsat-enrollment-dc217",
+            storageBucket: "ppsat-enrollment-dc217.firebasestorage.app",
+            messagingSenderId: "681739812030",
+            appId: "1:681739812030:web:cddf9da2360b48297ef2ef",
+            measurementId: "G-ML2BS5H54H"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const regForm = document.getElementById('regForm');
+        const contentBox = document.getElementById('main-content');
+        const progressBar = document.getElementById('progress-bar');
+        const loadingContainer = document.getElementById('loading-container');
+        const formButtons = document.getElementById('form-buttons');
+
+        // Logic to disable past dates and weekends
+        const dateInput = document.getElementById('appointmentDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        dateInput.addEventListener('change', function(e) {
+            const day = new Date(this.value).getUTCDay();
+            if([0, 6].includes(day)) {
+                alert('Weekends are not available for appointments. Please select a weekday (Monday to Friday).');
+                this.value = '';
+            }
+        });
+
+        // Function to check if the 50-slot limit is reached
+        async function checkSlotAvailability(date, time) {
+            const q = query(
+                collection(db, "enrollments"), 
+                where("appointmentDate", "==", date),
+                where("appointmentTime", "==", time)
+            );
+            const querySnapshot = await getDocs(q);
+            return querySnapshot.size < 50; 
+        }
+
+        regForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const selectedDate = document.getElementById('appointmentDate').value;
+            const selectedTime = document.getElementById('appointmentTime').value;
+
+            formButtons.style.display = 'none';
+            loadingContainer.style.display = 'block';
+            progressBar.style.width = '20%';
+
+            try {
+                // Check availability
+                const isAvailable = await checkSlotAvailability(selectedDate, selectedTime);
+                
+                if (!isAvailable) {
+                    alert(`Sorry, the ${selectedTime} slot for ${selectedDate} is already full (Max 50 slots). Please select another time or date.`);
+                    formButtons.style.display = 'block';
+                    loadingContainer.style.display = 'none';
+                    return;
+                }
+
+                progressBar.style.width = '50%';
+
+                const studentData = {
+                    fullName: document.getElementById('studentName').value,
+                    birthdate: document.getElementById('dob').value,
+                    sex: document.getElementById('sex').value,
+                    civilStatus: document.getElementById('civilStatus').value,
+                    contactNo: document.getElementById('contactNo').value,
+                    homeAddress: document.getElementById('homeAddress').value,
+                    guardianName: document.getElementById('guardianName').value,
+                    guardianContact: document.getElementById('guardianContact').value,
+                    lastSchoolAttended: document.getElementById('lastSchool').value,
+                    course: document.getElementById('courseSelect').value,
+                    appointmentDate: selectedDate,
+                    appointmentTime: selectedTime,
+                    submittedAt: serverTimestamp(),
+                    status: "Pending"
+                };
+
+                progressBar.style.width = '80%';
+                await addDoc(collection(db, "enrollments"), studentData);
+                progressBar.style.width = '100%';
+                setTimeout(() => showSuccess(studentData), 600);
+
+            } catch (error) {
+                console.error(error);
+                alert("Submission failed. Check connection.");
+                formButtons.style.display = 'block';
+                loadingContainer.style.display = 'none';
+            }
+        });
+
+        function showSuccess(data) {
+            contentBox.innerHTML = `
+                <div style="text-align: center;">
+                    <div style="font-size: 4rem; margin-bottom: 10px;">✅</div>
+                    <h2 style="color: var(--primary-blue); font-family: 'Montserrat';">SUBMISSION SUCCESS</h2>
+                    <p style="font-size: 0.9rem;">Application ID: PPSAT-${Math.floor(1000 + Math.random() * 9000)}</p>
+                    <div class="success-card">
+                        <p><strong>Applicant:</strong> ${data.fullName}</p>
+                        <p><strong>Program:</strong> ${data.course}</p>
+                        <p><strong>Appointment:</strong> ${data.appointmentDate} (${data.appointmentTime})</p>
+                        <hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;">
+                        <p style="font-size: 0.8rem; color: #666; font-weight: 600;">⚠️ REMINDER: Bring your requirements on your appointment.</p>
+                        <p style="font-size: 0.8rem; color: #666;">Please check your phone (<strong>${data.contactNo}</strong>) for enrollment confirmation within 48 hours.</p>
+                    </div>
+                    <button onclick="window.print()" class="btn btn-submit" style="width: 100%; margin-bottom: 10px;">PRINT REGISTRATION</button>
+                    <a href="index.html" class="btn btn-clear" style="display: block; text-decoration: none;">BACK TO HOME</a>
+                </div>`;
+        }
+    </script>
+</body>
+</html>

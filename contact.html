@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - PPSAT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Root Variables --- */
+        :root {
+            --primary-blue: #003366;
+            --accent-gold: #ffcc00;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #1a1a1a;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: url('PPSAT.png') no-repeat center center/cover fixed;
+            min-height: 100vh;
+            display: flex; justify-content: center; align-items: flex-start;
+            padding: 40px 0;
+        }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.7), rgba(0, 0, 0, 0.5));
+            z-index: 1;
+        }
+
+        .content {
+            position: relative; z-index: 2;
+            width: 95%; max-width: 1100px;
+            padding: 3.5rem 2.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        /* Smooth Transition Class */
+        .content.exit { opacity: 0; transform: translateY(-20px); }
+
+        h1 { 
+            font-family: 'Montserrat', sans-serif; 
+            font-size: 2.5rem; 
+            margin-bottom: 5px; 
+            color: var(--primary-blue); 
+            letter-spacing: -1px;
+        }
+        
+        .subtitle { 
+            font-weight: 600; 
+            margin-bottom: 40px; 
+            color: #555; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Contact Grid --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .about-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-bottom: 5px solid var(--accent-gold);
+            transition: transform 0.3s ease;
+        }
+
+        .about-card:hover { transform: translateY(-5px); }
+
+        .about-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .contact-highlight {
+            color: var(--primary-blue);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .contact-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .contact-info-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        /* --- Map Container --- */
+        .map-container {
+            margin-top: 10px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: white;
+            padding: 10px;
+        }
+
+        iframe {
+            border-radius: 15px;
+            display: block;
+        }
+
+        /* --- Buttons --- */
+        .action-area { margin-top: 40px; }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 45px;
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-weight: 700;
+            text-transform: uppercase; 
+            transition: 0.3s; 
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            background: transparent;
+        }
+        
+        .btn:hover { 
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 20px rgba(0, 51, 102, 0.2); 
+        }
+
+        @media (max-width: 768px) {
+            .content { padding: 2rem 1.2rem; }
+            h1 { font-size: 1.8rem; }
+            .btn { width: 100%; box-sizing: border-box; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    
+    <div class="content">
+        <header>
+            <h1>CONTACT US</h1>
+            <p class="subtitle">Puerto Princesa School of Arts and Trades</p>
+        </header>
+
+        <div class="contact-grid">
+            <div class="about-card">
+                <h3>VISIT US</h3>
+                <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">The assessment center is located at:</p>
+                <p class="contact-highlight">
+                    <strong>Rafols Road, Sta. Monica, Puerto Princesa City, Palawan, Philippines</strong>
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>CONNECT WITH US</h3>
+                <ul class="contact-info-list">
+                    <li><strong>📞 Phone:</strong> (048) 716-3032</li>
+                    <li><strong>📧 Email:</strong> ppsat@tesda.gov.ph</li>
+                    <li><strong>📘 Facebook:</strong> PPSAT Hub</li>
+                    <li><strong>🌐 Website:</strong> tesdappsat.org</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.783145456455!2d118.7394!3d9.7715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33b077a069489f6b%3A0x6436e4f58066f272!2sPuerto%20Princesa%20School%20of%20Arts%20and%20Trades!5e0!3m2!1sen!2sph!4v1700000000000!5m2!1sen!2sph" 
+                width="100%" 
+                height="350" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+        <div class="action-area">
+            <a href="index.html" class="btn">BACK TO HOME</a>
+        </div>
+    </div>
+
+    <script>
+        // Smooth transition script
+        const buttons = document.querySelectorAll('.btn');
+        const content = document.querySelector('.content');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const target = this.getAttribute('href');
+                if (target && target !== "#" && target !== "index.html") {
+                    e.preventDefault();
+                    content.classList.add('exit');
+                    setTimeout(() => { 
+                        window.location.href = target; 
+                    }, 500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
